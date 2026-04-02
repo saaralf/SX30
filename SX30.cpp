@@ -323,6 +323,8 @@ void SX30::switchData() {
     // a total of 7 DATA blocks will be received
     // for a certain base-address
     // calc sx channel from baseAdr and dataFrameCount
+    // same calculation as used in checkAndWrite().
+    _channel = (15-_baseAdr) + ((6-_dataFrameCount)<<4);
     
     switch(_dataBitCount) {
     case 2:  // "Trenn_bits"
